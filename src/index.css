@@ -1,0 +1,266 @@
+/* ============================================================
+   "WARM ARCHIVE" THEME
+   All styling for the site lives in this one file (plain CSS).
+   ============================================================ */
+
+/* ---- 1. Theme variables -------------------------------------
+   Defined once here, reused everywhere via var(--name).
+   Change a color in one place -> it updates across the site. */
+:root {
+  --bg: #15110d;          /* warm near-black background        */
+  --text: #ece3d7;        /* warm off-white body text          */
+  --muted: #9b9183;       /* muted warm-gray secondary text    */
+  --accent: #e3a94a;      /* single amber/gold accent          */
+
+  /* A faint warm line color, derived from the text but see-through. */
+  --line: rgba(236, 227, 215, 0.12);
+
+  /* Fonts (loaded in index.html). */
+  --font-head: "Space Grotesk", sans-serif; /* headings        */
+  --font-body: "Inter", sans-serif;         /* body text       */
+  --font-mono: "JetBrains Mono", monospace; /* labels & tags   */
+
+  --sidebar-width: 340px; /* width of the fixed left column     */
+}
+
+/* ---- 2. Base resets ---------------------------------------- */
+* {
+  box-sizing: border-box; /* padding/borders count inside widths */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* nav clicks glide instead of jump */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  /* Slightly smoother font rendering on most screens. */
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;          /* links use surrounding text color  */
+  text-decoration: none;
+}
+
+/* ---- 3. Overall two-column layout -------------------------- */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- 4. LEFT sidebar (fixed) ------------------------------- */
+.sidebar {
+  position: fixed;         /* stays put while the right side scrolls */
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  padding: 3.5rem 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* intro on top, socials at bottom */
+  border-right: 1px solid var(--line);
+}
+
+.name {
+  font-family: var(--font-head);
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.05rem;
+  margin-top: 0.4rem;
+  color: var(--text);
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  max-width: 24ch;        /* keep the line nicely short */
+}
+
+/* ---- 5. Sidebar navigation (comment-style labels) --------- */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 2.5rem 0;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: fit-content;
+  transition: color 0.2s ease; /* subtle hover fade */
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+/* The active section's link turns amber and brightens its number. */
+.nav-link.active {
+  color: var(--accent);
+}
+
+.nav-num {
+  color: var(--muted);
+}
+
+.nav-link.active .nav-num,
+.nav-link:hover .nav-num {
+  color: var(--accent);
+}
+
+.nav-dash {
+  color: var(--muted);
+}
+
+/* ---- 6. Social links --------------------------------------- */
+.socials {
+  list-style: none;       /* no bullet points */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.social-link {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--accent);
+}
+
+/* ---- 7. RIGHT content area (scrolls) ----------------------- */
+.content {
+  margin-left: var(--sidebar-width); /* clear the fixed sidebar */
+  padding: 3.5rem 4rem;
+  max-width: 760px;       /* comfortable reading width */
+}
+
+.section {
+  /* Give each section breathing room and a scroll-stop offset so
+     it doesn't hide under the top edge when jumped to. */
+  padding: 3.5rem 0;
+  scroll-margin-top: 2rem;
+}
+
+/* The monospace "// 01 — about" code-comment label. */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.prose p {
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+/* ---- 8. Project cards -------------------------------------- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px); /* gentle lift on hover */
+}
+
+.card-title {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.card:hover .card-title {
+  color: var(--accent);
+}
+
+.card-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.1rem;
+}
+
+/* ---- 9. Tech tags (outlined monospace pills) -------------- */
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;        /* wrap onto new lines if needed */
+  gap: 0.5rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;   /* fully rounded pill */
+  padding: 0.25rem 0.7rem;
+  /* tint the accent very faintly behind the text */
+  background: rgba(227, 169, 74, 0.06);
+}
+
+/* ---- 10. Responsive: stack the columns on small screens --- */
+@media (max-width: 820px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  /* Sidebar stops being fixed and sits at the top of the page. */
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 2.5rem 1.75rem;
+  }
+
+  /* Content no longer needs to dodge the fixed sidebar. */
+  .content {
+    margin-left: 0;
+    padding: 1.5rem 1.75rem 3rem;
+    max-width: 100%;
+  }
+
+  .name {
+    font-size: 2.2rem;
+  }
+}

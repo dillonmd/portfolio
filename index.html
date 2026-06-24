@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Makes the site scale correctly on phones (needed for responsiveness). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dillon — Aspiring developer & builder</title>
+
+    <!--
+      Google Fonts. We preconnect first (a small speed trick), then load the
+      three families we use:
+        - Space Grotesk  -> headings
+        - Inter          -> body text
+        - JetBrains Mono -> small labels & tech tags
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- React will render the entire site inside this empty div. -->
+    <div id="root"></div>
+
+    <!-- Entry point: this script boots up our React app. -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
